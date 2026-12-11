@@ -1,41 +1,6 @@
-# Лабораторная работа 7.3.1 — AJAX-поиск и новости
-
-Реализованы два задания на HTML, CSS и JavaScript. Источник данных — исходный ajax.php преподавателя.
-
-## Запуск в XAMPP
-
-1. Создайте папку C:\xampp\htdocs\ajax-search-news.
-2. Скопируйте в неё файлы проекта, включая ajax.php.
-3. В XAMPP Control Panel запустите Apache.
-4. Откройте http://localhost/ajax-search-news/. Если Apache работает на другом порту, укажите его после localhost.
-
-Также подойдёт другой PHP-сервер. Например, из папки проекта:
-
-```shell
-php -S 127.0.0.1:8098
-```
 
 Адрес: http://127.0.0.1:8098/.
 
-## Исходный PHP
-
-ajax.php сохранён без изменений. Все запросы к нему выполняются методом POST, параметр type передаётся в теле запроса.
-
-| Параметр | Результат |
-| --- | --- |
-| type=nickname | 13 исходных имён |
-| type=news | 9 исходных новостей с полями title и body |
-| Неизвестный type | JSON с message: Bad type |
-| Отсутствует type | JSON с message: Error type |
-
-Обычный переход на ajax.php или ajax.php?type=news выполняет GET. Исходный файл проверяет только $_POST, поэтому при таком переходе выводится Error type. Для проверки массива откройте консоль DevTools на странице проекта и выполните:
-
-```javascript
-fetch('ajax.php', {
-  method: 'POST',
-  body: new URLSearchParams({type: 'news'})
-}).then(response => response.json()).then(console.log);
-```
 
 ## Задание 1 — поиск
 
